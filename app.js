@@ -16,7 +16,6 @@ form.addEventListener("submit", function(event) {
   event.preventDefault();
 
   const content = input.value.trim();
-
   if (!content) return;
 
   addMessage(content);
