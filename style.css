@@ -1,11 +1,23 @@
+:root {
+  --chat-bg: #ffffff;
+  --sent-bg: #e5e5e5;
+  --sent-text: #222222;
+  --received-bg: #f2f2f2;
+  --received-text: #222222;
+}
 
 * {
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -17,7 +29,8 @@ body {
 .chat {
   width: min(100%, 600px);
   height: 90vh;
-  background: white;
+  height: 90dvh;
+  background: var(--chat-bg);
   border: 1px solid #ddd;
   border-radius: 14px;
   display: flex;
@@ -27,8 +40,12 @@ body {
 
 header {
   padding: 18px;
-  text-align: center;
   border-bottom: 1px solid #ddd;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 header h1 {
@@ -38,6 +55,31 @@ header h1 {
 header p {
   margin: 5px 0 0;
   color: #777;
+}
+
+.who {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.who h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.who-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.who-buttons button {
+  min-width: 120px;
+  font-size: 16px;
 }
 
 #messages {
@@ -59,26 +101,30 @@ header p {
   padding: 10px 14px;
   border-radius: 14px;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .sent {
   align-self: flex-end;
-  background: #e5e5e5;
+  background: var(--sent-bg);
+  color: var(--sent-text);
 }
 
 .received {
   align-self: flex-start;
-  background: #f2f2f2;
+  background: var(--received-bg);
+  color: var(--received-text);
 }
 
-form {
+#message-form {
   display: flex;
   gap: 8px;
   padding: 12px;
   border-top: 1px solid #ddd;
+  background: white;
 }
 
-input {
+#message-input {
   flex: 1;
   min-width: 0;
   padding: 12px;
@@ -94,4 +140,93 @@ button {
   background: #333;
   color: white;
   cursor: pointer;
+  font: inherit;
+}
+
+button.secondary {
+  background: #eee;
+  color: #222;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+dialog {
+  width: min(90vw, 360px);
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-form h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.settings-note {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.settings-form label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.settings-form input[type="color"] {
+  width: 48px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  body {
+    align-items: stretch;
+  }
+
+  .chat {
+    height: 100vh;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
 }

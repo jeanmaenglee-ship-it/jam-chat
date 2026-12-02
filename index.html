@@ -1,28 +1,60 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple two-person chat for Jean and Moses.">
   <title>JAM CHAT</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <main class="chat">
     <header>
-      <h1>JAM CHAT</h1>
-      <p>Jean + Mossy</p>
+      <div class="header-text">
+        <h1>JAM CHAT</h1>
+        <p>Jean + Mossy</p>
+      </div>
+      <button type="button" id="settings-button" class="secondary" hidden>Appearance</button>
     </header>
 
-    <section id="messages" aria-live="polite">
+    <section id="who" class="who">
+      <h2>Who are you?</h2>
+      <div class="who-buttons">
+        <button type="button" data-user="Jean">Jean</button>
+        <button type="button" data-user="Moses">Moses</button>
+      </div>
+    </section>
+
+    <section id="messages" aria-live="polite" hidden>
       <p class="notice">Welcome to JAM CHAT!</p>
     </section>
 
-    <form id="message-form">
+    <form id="message-form" hidden>
+      <label for="message-input" class="sr-only">Message</label>
       <input id="message-input" placeholder="Write a message..." autocomplete="off" required>
       <button type="submit">Send</button>
     </form>
   </main>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings-form">
+      <h2>Your appearance</h2>
+      <p class="settings-note">Only you see these colors.</p>
+
+      <label>Background <input type="color" data-var="chat-bg"></label>
+      <label>My bubbles <input type="color" data-var="sent-bg"></label>
+      <label>My text <input type="color" data-var="sent-text"></label>
+      <label>Their bubbles <input type="color" data-var="received-bg"></label>
+      <label>Their text <input type="color" data-var="received-text"></label>
+
+      <div class="settings-actions">
+        <button type="button" id="reset-theme" class="secondary">Reset</button>
+        <button type="button" id="switch-user" class="secondary">Switch user</button>
+        <button type="submit">Done</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="app.js"></script>
 </body>
