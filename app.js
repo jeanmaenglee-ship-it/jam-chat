@@ -1,7 +1,6 @@
-// Fill these in from your Supabase project (Settings > API) to send messages between devices.
 // The anon key is safe to use in the browser.
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://japgemfcapzblenrkdpd.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImphcGdlbWZjYXB6YmxlbnJrZHBkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxODA1NjQsImV4cCI6MjExMTc1NjU2NH0.Vwquh3XqVjtIzF-uniNY1C_njyasMg9ahUIPOwGoOtw";
 
 const DEFAULT_THEME = {
   "chat-bg": "#ffffff",
